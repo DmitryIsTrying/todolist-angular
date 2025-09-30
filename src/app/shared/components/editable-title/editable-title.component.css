@@ -1,0 +1,16 @@
+.editable {
+  position: relative;
+  width: fit-content;
+  cursor: pointer;
+  font-size: var(--title-size, 24px);
+  font-weight: var(--title-weight, 700);
+}
+
+.editable::before {
+  content: '🖊️';
+  display: inline;
+  font-size: 10px;
+  position: absolute;
+  right: -20px;
+  top: 5px;
+}

@@ -1,0 +1,18 @@
+import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
+
+@Injectable()
+export class CredentialsInterceptor implements HttpInterceptor {
+  intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
+    request = request.clone({
+      withCredentials: true,
+      setHeaders: {
+        'api-key': environment.apiKey,
+        Authorization: `Bearer ${environment.token}`,
+      },
+    });
+    return next.handle(request);
+  }
+}

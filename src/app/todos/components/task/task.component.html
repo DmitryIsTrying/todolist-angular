@@ -1,0 +1,11 @@
+<div class="container">
+  <div>
+    <tdl-editable-title
+      class="taskTitle"
+      [title]="task.title"
+      (changedEvent)="changeTaskTitle($event)"
+    ></tdl-editable-title
+    ><input type="checkbox" [(ngModel)]="checked" />
+  </div>
+  <button (click)="deleteTask()">delete this task</button>
+</div>

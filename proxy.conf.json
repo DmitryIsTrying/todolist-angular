@@ -1,0 +1,19 @@
+{
+  "/api": {
+    "target": "https://social-network.samuraijs.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api": "/api/1.1"
+    }
+  },
+  "/network-api": {
+    "target": "https://social-network.samuraijs.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/network-api": "/api/1.0"
+    },
+    "logLevel": "debug"
+  }
+}

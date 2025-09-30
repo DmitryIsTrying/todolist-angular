@@ -1,0 +1,30 @@
+<div class="todoContainer" [id]="todo.id">
+  <div>
+    <tdl-editable-title
+      (changedEvent)="changeTodoTitle(todo.id, $event)"
+      [title]="todo.title"
+    ></tdl-editable-title>
+    <p>{{ todo.addedDate }}</p>
+  </div>
+  <div
+    class="taskContainer"
+    *ngFor="let task of tasks$ | async; trackBy: taskTrackBy; let i = index"
+  >
+    {{ i + 1 }}
+    <tdl-task [task]="task"></tdl-task>
+  </div>
+  <div>
+    <input
+      required
+      minlength="3"
+      maxlength="20"
+      name="taskCreator"
+      type="text"
+      [(ngModel)]="newTaskTitle"
+      #taskInput="ngModel"
+      placeholder="Добавить таску"
+    />
+    <button [disabled]="taskInput.invalid" (click)="createTask()">+</button>
+  </div>
+  <button (click)="deleteTodoHandler(todo.id)">Delete</button>
+</div>

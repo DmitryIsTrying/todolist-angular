@@ -1,0 +1,6 @@
+<tdl-form
+  btnHolder="create todolist"
+  inputHolder="todolist title"
+  (formCallback)="createTodolist($event)"
+></tdl-form>
+<tdl-todo *ngFor="let todo of todos$ | async; trackBy: todosTrackBy" [todo]="todo"></tdl-todo>

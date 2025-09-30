@@ -1,1 +1,10 @@
 /* You can add global styles to this file, and also import other style files */
+input.ng-invalid.ng-touched {
+  border: 1px solid red;
+  background-color: rgb(246, 196, 196);
+}
+
+input.ng-valid.ng-touched {
+  border: 1px solid green;
+  background-color: rgb(185, 241, 185);
+}

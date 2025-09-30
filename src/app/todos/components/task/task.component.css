@@ -1,0 +1,12 @@
+.container {
+  padding: 15px;
+  border: 1px solid black;
+  min-width: 300px;
+  display: flex;
+  justify-content: space-between;
+}
+
+:host {
+  --title-size: 18px;
+  --title-weight: 400;
+}

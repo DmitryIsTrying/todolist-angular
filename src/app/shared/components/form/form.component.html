@@ -1,0 +1,4 @@
+<form [formGroup]="todoForm" (ngSubmit)="formSubmit()">
+  <input formControlName="title" type="text" [placeholder]="inputHolder" />
+  <button type="submit">{{ btnHolder }}</button>
+</form>

@@ -1,0 +1,8 @@
+<h2 *ngIf="!editableMode" class="editable" (dblclick)="changeModeHandler()">{{ title }}</h2>
+<input
+  *ngIf="editableMode"
+  (blur)="finishTitleChange()"
+  [(ngModel)]="title"
+  #editableInput
+  type="text"
+/>
