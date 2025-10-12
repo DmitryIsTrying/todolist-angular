@@ -1,0 +1,15 @@
+.input {
+  flex: 1;
+}
+
+.colorInput {
+  background-color: var(--tui-base-02);
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 500px;
+  justify-content: space-between;
+}

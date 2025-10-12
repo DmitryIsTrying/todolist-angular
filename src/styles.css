@@ -1,5 +1,15 @@
 /* You can add global styles to this file, and also import other style files */
-input.ng-invalid.ng-touched {
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --tui-base-01: #ededed;
+}
+
+/* input.ng-invalid.ng-touched {
   border: 1px solid red;
   background-color: rgb(246, 196, 196);
 }
@@ -7,4 +17,4 @@ input.ng-invalid.ng-touched {
 input.ng-valid.ng-touched {
   border: 1px solid green;
   background-color: rgb(185, 241, 185);
-}
+} */

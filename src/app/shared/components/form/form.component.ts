@@ -23,10 +23,14 @@ export class FormComponent {
   @Input() inputHolder!: string;
   @Output() formCallback = new EventEmitter<string>();
   formSubmit() {
+    if (this.todoForm.invalid) return;
     // additional logic
     // this.formCallback.emit(this.inputText);
 
     this.formCallback.emit(this.todoForm.get('title')?.value ?? '');
-    this.todoForm.get('title')?.setValue('');
+    const controlTitleRef = this.todoForm.get('title');
+    if (!controlTitleRef) return;
+    controlTitleRef.setValue('');
+    controlTitleRef.markAsUntouched();
   }
 }

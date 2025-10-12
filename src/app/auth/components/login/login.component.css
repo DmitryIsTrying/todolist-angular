@@ -1,0 +1,19 @@
+:host {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.custom {
+  background-color: var(--tui-base-08);
+  padding: 60px;
+  border-radius: var(--tui-radius-xl);
+  box-shadow: var(--tui-shadow-modal);
+}
+
+.text {
+  margin-top: 0;
+  color: var(--tui-text-01-night);
+}

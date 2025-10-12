@@ -1,1 +1,22 @@
-<p>login works!</p>
+<form class="tui-container custom" [formGroup]="loginForm" (ngSubmit)="submitLogin()">
+  <h3 class="tui-form__header text">Выполните вход</h3>
+  <div class="tui-form__row tui-form__row_multi-fields">
+    <div class="tui-form__multi-field">
+      <tui-input formControlName="email">
+        Type an email
+        <input autocomplete="email" tuiTextfield type="email" />
+      </tui-input>
+    </div>
+    <div class="tui-form__multi-field">
+      <tui-input-password formControlName="password">Type a password</tui-input-password>
+    </div>
+  </div>
+  <div class="tui-form__row">
+    <tui-checkbox-block size="m" contentAlign="right" formControlName="rememberMe">
+      Запомнить меня
+    </tui-checkbox-block>
+  </div>
+  <div class="tui-form__buttons">
+    <button tuiButton type="submit">Войти</button>
+  </div>
+</form>

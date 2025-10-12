@@ -1,4 +1,7 @@
-<form [formGroup]="todoForm" (ngSubmit)="formSubmit()">
-  <input formControlName="title" type="text" [placeholder]="inputHolder" />
-  <button type="submit">{{ btnHolder }}</button>
+<form class="container" [formGroup]="todoForm" (ngSubmit)="formSubmit()">
+  <tui-input class="input" formControlName="title">
+    {{ inputHolder }}
+    <input class="colorInput" placeholder="some title" tuiTextfield type="text" />
+  </tui-input>
+  <button class="tui-space_left-5" size="l" tuiButton>{{ btnHolder }}</button>
 </form>

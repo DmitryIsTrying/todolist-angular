@@ -1,1 +1,16 @@
-<router-outlet></router-outlet>
+<tui-root>
+  <ng-container *ngIf="init">
+    <tdl-global-progress-loader></tdl-global-progress-loader>
+    <router-outlet></router-outlet>
+  </ng-container>
+
+  <ng-container *ngIf="!init">
+    <tui-loader
+      class="loader"
+      size="xxl"
+      [overlay]="true"
+      textContent="Loading..."
+      [showLoader]="true"
+    ></tui-loader>
+  </ng-container>
+</tui-root>

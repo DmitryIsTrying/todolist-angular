@@ -4,3 +4,21 @@
   gap: 100px;
   align-items: center;
 }
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(544px, 1fr));
+  gap: 2rem;
+  padding: 1rem;
+  width: 100%;
+  justify-items: center;
+}
+
+.controls {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  justify-content: center;
+  position: relative;
+  margin-top: 20px;
+}

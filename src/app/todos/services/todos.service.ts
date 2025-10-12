@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { BaseResponse } from 'src/app/shared/models';
 import { environment } from 'src/environments/environment';
-import { BaseTodoResponse, Todo } from './../models/index';
+import { Todo } from './../models/index';
 
 @Injectable()
 export class TodosService {
@@ -17,7 +18,7 @@ export class TodosService {
 
   createTodolist(title: string) {
     this.http
-      .post<BaseTodoResponse<{ item: Todo }>>(`${environment.baseUrl}todo-lists`, { title })
+      .post<BaseResponse<{ item: Todo }>>(`${environment.baseUrl}todo-lists`, { title })
       .subscribe(({ data }) => this.todos$.next([data.item, ...this.todos$.getValue()]));
   }
 
@@ -31,13 +32,13 @@ export class TodosService {
 
   deleteTodolist(id: string) {
     this.http
-      .delete<BaseTodoResponse>(`${environment.baseUrl}todo-lists/${id}`)
+      .delete<BaseResponse>(`${environment.baseUrl}todo-lists/${id}`)
       .subscribe(() => this.todos$.next(this.todos$.getValue().filter(this.filterTodos(id))));
   }
 
   changeTodoTitle({ id, title }: { title: string; id: string }) {
     this.http
-      .put<BaseTodoResponse>(`${environment.baseUrl}todo-lists/${id}`, { title })
+      .put<BaseResponse>(`${environment.baseUrl}todo-lists/${id}`, { title })
       .subscribe(() => this.todos$.next(this.todos$.getValue().map(this.changeName(id, title))));
   }
 }

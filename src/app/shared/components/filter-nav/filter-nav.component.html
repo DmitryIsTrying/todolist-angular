@@ -1,0 +1,8 @@
+<button
+  class="defaultBtn"
+  [ngClass]="{ activeBtn: isActiveBtn(i) }"
+  *ngFor="let title of btnTitles; trackBy: trackByBtns; let i = index"
+  (click)="changeActiveBtn(i)"
+>
+  {{ title }}
+</button>

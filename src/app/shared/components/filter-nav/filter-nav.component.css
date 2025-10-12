@@ -1,0 +1,11 @@
+.defaultBtn {
+  background-color: gainsboro;
+  border: 1px solid rgb(26, 39, 40);
+  cursor: pointer;
+}
+
+.activeBtn {
+  background-color: rgb(26, 39, 40);
+  border: 1px solid gainsboro;
+  color: aquamarine;
+}

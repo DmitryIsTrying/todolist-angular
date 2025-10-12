@@ -1,11 +1,21 @@
-<div class="todoContainer" [id]="todo.id">
-  <div>
+<tui-island [hoverable]="true" class="todoContainer" [id]="todo.id">
+  <div class="full">
     <tdl-editable-title
       (changedEvent)="changeTodoTitle(todo.id, $event)"
       [title]="todo.title"
     ></tdl-editable-title>
-    <p>{{ todo.addedDate }}</p>
+    <p>
+      {{ todo.addedDate }}
+    </p>
   </div>
+
+  <tdl-filter-nav
+    [defaultActiveBtnInx]="0"
+    (changeActiveBtnEvent)="changeFilterStatus($event)"
+    class="btnsContainer"
+    [btnTitles]="btnTitles"
+  ></tdl-filter-nav>
+
   <div
     class="taskContainer"
     *ngFor="let task of tasks$ | async; trackBy: taskTrackBy; let i = index"
@@ -27,4 +37,4 @@
     <button [disabled]="taskInput.invalid" (click)="createTask()">+</button>
   </div>
   <button (click)="deleteTodoHandler(todo.id)">Delete</button>
-</div>
+</tui-island>

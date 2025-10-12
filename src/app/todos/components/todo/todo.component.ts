@@ -1,8 +1,9 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Component, inject, Input, OnInit, ViewChild } from '@angular/core';
+import { NgModel } from '@angular/forms';
+import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
 import { TaskService } from 'src/app/todos/services/task.service';
 import { TodosService } from 'src/app/todos/services/todos.service';
-import { Task, Todo } from './../../models/index';
+import { FilterMode, Task, Todo } from './../../models/index';
 
 @Component({
   selector: 'tdl-todo',
@@ -17,12 +18,16 @@ export class TodoComponent implements OnInit {
   tasks$!: Observable<Task[]>;
 
   @Input() todo!: Todo;
+  @ViewChild('taskInput') taskInput!: NgModel;
 
   newTaskTitle = '';
+  filterMode$ = new BehaviorSubject<FilterMode>(FilterMode.ALL);
 
   ngOnInit() {
     this.taskService.getTasksByTodoId(this.todo.id);
-    this.tasks$ = this.taskService.tasks$;
+    this.tasks$ = combineLatest([this.taskService.tasks$, this.filterMode$]).pipe(
+      map(([tasks, filterMode]) => this.taskService.filterTaskByFilterMode(tasks, filterMode))
+    );
   }
 
   deleteTodoHandler(id: string) {
@@ -36,6 +41,15 @@ export class TodoComponent implements OnInit {
   createTask() {
     this.taskService.createTask({ title: this.newTaskTitle, todoId: this.todo.id });
     this.newTaskTitle = '';
+    this.taskInput.control.markAsUntouched();
+  }
+
+  changeFilterStatus(filterMode: string) {
+    this.filterMode$.next(filterMode as FilterMode);
+  }
+
+  get btnTitles() {
+    return Object.values(FilterMode);
   }
 
   taskTrackBy(_: number, task: Task): string {

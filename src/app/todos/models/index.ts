@@ -24,15 +24,15 @@ export interface TaskResponse {
   error: string;
 }
 
-export interface BaseTodoResponse<T extends object = object> {
-  data: T;
-  resultCode: number;
-  messages: string[];
-}
-
 export type PickPartial<T, K extends keyof T = never> = Partial<Omit<T, K>> & Pick<Required<T>, K>;
 
 export enum StatusChecked {
   NOT_COMPLETED = 0,
   COMPLETED = 1,
+}
+
+export enum FilterMode {
+  ALL = 'All',
+  COMPLETED = 'Completed',
+  NOT_COMPLETED = 'Not completed',
 }
